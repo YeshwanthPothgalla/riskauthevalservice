@@ -1,0 +1,60 @@
+openapi: 3.0.3
+info:
+  title: Risk Auth Demo API
+  version: 1.0.0
+
+tags:
+  - name: Auth
+    description: Authentication and login APIs
+
+paths:
+  /api/auth/login:
+    post:
+      tags:
+        - Auth
+      operationId: login
+      summary: Authenticate user and perform risk evaluation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+        - ipAddress
+        - deviceId
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        ipAddress:
+          type: string
+        deviceId:
+          type: string
+
+    LoginResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: string
+          enum: [SUCCESS, FAIL, CHALLENGE]
+        message:
+          type: string
